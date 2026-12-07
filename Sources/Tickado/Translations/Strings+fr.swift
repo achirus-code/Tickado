@@ -100,16 +100,22 @@ extension L10n {
             "Signes des coins au lieu des symboles (₿, Ξ, Au)",
         "Show currency sign":
             "Afficher le symbole monétaire",
-        "Show 24h change":
-            "Afficher la variation 24 h",
-        "Only 24h change, no price":
-            "Variation 24 h seule, sans prix",
+        "Show change":
+            "Afficher la variation",
+        "Only change, no price":
+            "Variation seule, sans prix",
+        "Change:":
+            "Variation :",
+        "Last 24 hours":
+            "Dernières 24 heures",
+        "Today (since midnight)":
+            "Aujourd’hui (depuis minuit)",
         "Abbreviate large prices (84.2K, 2.6K)":
             "Abréger les grands prix (84.2K, 2.6K)",
         "%d digits":
             "%d chiffres",
-        "Show 24h price change":
-            "Afficher la variation du prix sur 24 h",
+        "Show price change":
+            "Afficher la variation du prix",
         "Menu bar:":
             "Barre des menus :",
         "Colors:":

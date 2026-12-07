@@ -100,16 +100,22 @@ extension L10n {
             "Kolikkojen merkit tunnusten sijaan (₿, Ξ, Au)",
         "Show currency sign":
             "Näytä valuuttamerkki",
-        "Show 24h change":
-            "Näytä 24 h muutos",
-        "Only 24h change, no price":
-            "Vain 24 h muutos, ei hintaa",
+        "Show change":
+            "Näytä muutos",
+        "Only change, no price":
+            "Vain muutos, ei hintaa",
+        "Change:":
+            "Muutos:",
+        "Last 24 hours":
+            "Viimeiset 24 tuntia",
+        "Today (since midnight)":
+            "Tänään (keskiyöstä)",
         "Abbreviate large prices (84.2K, 2.6K)":
             "Lyhennä suuret hinnat (84.2K, 2.6K)",
         "%d digits":
             "%d numeroa",
-        "Show 24h price change":
-            "Näytä 24 h hinnanmuutos",
+        "Show price change":
+            "Näytä hinnanmuutos",
         "Menu bar:":
             "Valikkorivi:",
         "Colors:":

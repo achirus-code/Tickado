@@ -100,16 +100,22 @@ extension L10n {
             "Semboller yerine coin işaretleri (₿, Ξ, Au)",
         "Show currency sign":
             "Para birimi işaretini göster",
-        "Show 24h change":
-            "24 saatlik değişimi göster",
-        "Only 24h change, no price":
-            "Yalnızca 24 saatlik değişim, fiyatsız",
+        "Show change":
+            "Değişimi göster",
+        "Only change, no price":
+            "Yalnızca değişim, fiyat yok",
+        "Change:":
+            "Değişim:",
+        "Last 24 hours":
+            "Son 24 saat",
+        "Today (since midnight)":
+            "Bugün (gece yarısından beri)",
         "Abbreviate large prices (84.2K, 2.6K)":
             "Büyük fiyatları kısalt (84.2K, 2.6K)",
         "%d digits":
             "%d basamak",
-        "Show 24h price change":
-            "24 saatlik fiyat değişimini göster",
+        "Show price change":
+            "Fiyat değişimini göster",
         "Menu bar:":
             "Menü çubuğu:",
         "Colors:":

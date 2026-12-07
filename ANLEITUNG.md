@@ -8,12 +8,12 @@ Tickado ist eine macOS-Menüleisten-App (ab macOS 14), die Kurse von Kryptowähr
 
 ### Menüleiste (Ticker)
 - Zeigt die angehakten Werte, z. B. `₿ 84.213   Ξ 2.676`. Anhaken unter Settings… → Display → *Menu bar* oder per Klick im Menü.
-- Farbe nach 24h-Änderung: Grün `#74C73D` = steigend, Rot `#C04828` = fallend (Display P3, exakt vom Vorbild übernommen).
+- Farbe nach Kursänderung: Grün `#74C73D` = steigend, Rot `#C04828` = fallend (Display P3, exakt vom Vorbild übernommen).
 - Drei Anzeigemodi (Settings… → Display → *Menu bar*):
   - **Show All Checked Coins** – alle angehakten Werte nebeneinander
   - **Rotate Checked Coins (5 s)** – immer ein Wert, wechselt alle 5 Sekunden
   - **Compact: Two Rows with ▲▼** – je zwei Werte untereinander mit Pfeil, weitere Paare als Spalten daneben
-- Weitere Ticker-Optionen: Zeichen statt Kürzel (₿, Ξ, Au, Ag …), Währungszeichen, 24h-Änderung, nur 24h-Änderung ohne Kurs (z. B. `₿ −0.3%`), Kürzen großer Preise (84,2K / 2,6K), Update-Intervall (30 s – 30 min).
+- Weitere Ticker-Optionen: Zeichen statt Kürzel (₿, Ξ, Au, Ag …), Währungszeichen, Änderung, nur Änderung ohne Kurs (z. B. `₿ −0.3%`), Kürzen großer Preise (84,2K / 2,6K), Update-Intervall (30 s – 30 min).
 - Hat ein Wert länger keinen neuen Kurs bekommen (z. B. offline oder wenn CoinGecko das Limit erreicht), wird sein Preis grau. Das gilt für jeden Wert einzeln. Nach dem Aufwachen aus dem Ruhezustand wird automatisch neu geladen.
 
 ### Settings-Fenster
@@ -21,10 +21,11 @@ Tickado ist eine macOS-Menüleisten-App (ab macOS 14), die Kurse von Kryptowähr
 
 - **Display**
   - Menu bar: Liste aller ausgewählten Werte mit Checkbox „in der Menüleiste zeigen“ (wie ein Klick im Menü), darunter die Auswahlbox für den Anzeigemodus (siehe oben)
-  - Checkboxen: Coin-Zeichen (₿, Ξ, Au), Währungszeichen, 24h-Änderung, nur 24h-Änderung ohne Kurs (dann sind Währungszeichen, 24h-Änderung und Kürzen ausgegraut), große Preise kürzen
+  - Checkboxen: Coin-Zeichen (₿, Ξ, Au), Währungszeichen, Änderung, nur Änderung ohne Kurs (dann sind Währungszeichen, Änderung und Kürzen ausgegraut), große Preise kürzen
+  - Change: Krypto-Änderung der **letzten 24 Stunden** (Standard) oder **heute seit 00:00 Ortszeit**. Für „heute“ holt Tickado den Mitternachtskurs einmal pro Tag und Coin bei CoinGecko (Werte aus der Menüleiste zuerst; ohne API-Key höchstens 4 pro Abfrage, bis dahin ohne Änderung). Aktien, ETFs und Metalle rechnen immer zum Vortagesschluss.
   - Colors: Farbschema (Grün/Rot, Rot/Grün, Blau/Orange für Farbenblinde, Monochrom)
   - Precision: 2–6 signifikante Stellen, mit Beispielen
-  - Menu: 24h-Änderung in der Kursliste
+  - Menu: Änderung in der Kursliste
 - **Assets** – Auswahl mit Tabs *Crypto | Stocks | ETFs | Metals*, Filterfeld und „hide unselected“
   - Crypto: Top 500 nach Marktkapitalisierung + Suche in allen CoinGecko-Coins
   - Stocks: beliebte US- und DAX-Aktien + Indizes, Suche nach Name/Ticker
@@ -43,7 +44,7 @@ Das Fenster hat eine feste Größe, merkt sich seine Position und lässt sich mi
 
 ### Menü
 - **Settings…** – öffnet das Settings-Fenster (Tab *Display*)
-- **Kursliste** – Symbol, Name, Preis, 24h-Änderung in Spalten; gruppiert nach Krypto / Metalle / Aktien / ETFs
+- **Kursliste** – Symbol, Name, Preis, Änderung in Spalten; gruppiert nach Krypto / Metalle / Aktien / ETFs
   - Klick = in der Menüleiste an-/abwählen (Häkchen)
   - ⌥ + Klick = Wert auf CoinGecko bzw. Yahoo Finance öffnen
 - **Trade Republic** (nur wenn angemeldet) – Gesamtwert des Depots inkl. Guthaben und Tagesänderung; Untermenü oben mit **Depotwert**, **Gewinn heute** und **Gewinn gesamt** (seit Kauf, aus dem Ø-Kaufkurs) – per Klick anhaken, dann erscheinen sie in der Menüleiste als „TR“, „TRΔ“ (heute), „TRΣ“ (gesamt) (auch unter Settings → Display → *Menu bar*); darunter alle Positionen (Wert, Tagesänderung, Tooltip mit Stückzahl und Ø-Kaufkurs), Guthaben und „Trade Republic öffnen“. Klick auf eine Position öffnet sie in der TR-Web-App.

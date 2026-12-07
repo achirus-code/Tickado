@@ -8,7 +8,7 @@ macOS-Menüleisten-App (AppKit, Swift, SwiftPM, macOS 14+), die Kurse für Krypt
 - Das Aussehen wurde nach Screenshots einer Vorlage-App **pixelgenau** nachgebaut (siehe „Designwerte“). Diese Werte nicht „aufräumen“ oder runden.
 
 ## Bauen und Testen
-- `./build.sh` baut `Tickado.app` (release, ad-hoc signiert). `./build.sh install` installiert nach `/Applications` und startet die App neu.
+- `./build.sh` baut `Tickado.app` (release). Signiert wird mit dem ersten „Developer ID Application“/„Apple Development“-Zertifikat (oder `TICKADO_SIGN_IDENTITY`), sonst ad hoc. Ein festes Zertifikat verhindert, dass der Schlüsselbund nach jedem Build neu fragt. `./build.sh install` installiert nach `/Applications` und startet die App neu.
 - Es gibt nur die Command Line Tools, **kein Xcode** und keine Xcode-Projekte. Deshalb SwiftPM mit `swift-tools-version:5.10` (Swift-5-Sprachmodus).
 - **Cloud-/Linux-Sitzungen:** AppKit fehlt dort, also ist weder Bauen noch Starten möglich. Änderungen sorgfältig per Code-Review prüfen, und der Nutzer testet lokal mit `git pull && ./build.sh install`. Im Pull Request klar sagen, dass nicht kompiliert wurde.
 - Lokal hat Claude keine Rechte für Bildschirmaufnahme oder Bedienungshilfen, sieht also die echte Menüleiste nicht. Bewährt hat sich:
@@ -22,6 +22,7 @@ macOS-Menüleisten-App (AppKit, Swift, SwiftPM, macOS 14+), die Kurse für Krypt
   - Refresh-Timer und Rotations-Timer laufen im `.common`-RunLoop-Modus, damit sie auch bei offenem Menü weiterlaufen.
   - Ein Refresh fragt CoinGecko (Krypto) und Yahoo (alles andere) parallel ab (`async let`, damit ein neuer Refresh die alte Anfrage abbricht). Jeder Refresh schiebt den Refresh-Timer um ein volles Intervall nach hinten.
   - Schlägt eine Quelle fehl, bleiben ihre alten Kurse erhalten. Jeder `Quote` merkt sich `updated`. Ist er älter als 3 Intervalle + 60 s, wird er grau (`TickerRenderer.staleBefore`), und zwar pro Kurs, nicht global.
+  - Option *Change* (`Prefs.dailyChange`): Krypto-Änderung seit 00:00 Ortszeit statt 24 h. Den Mitternachtskurs holt `CoinGecko.price(id:currency:at:)` (`market_chart/range`) einmal pro Coin und Tag, höchstens 4 pro Refresh (mit Key 20, Werte aus der Menüleiste zuerst), Cache `dayOpens` nur im Speicher. Ohne Mitternachtskurs ist die Änderung `nil`. Yahoo-Werte sind ohnehin Tagesänderungen zum Vortagesschluss.
   - `ClosureMenuItem` ist ein NSMenuItem mit Closure statt Target/Action.
   - Das Menü hat keine Options-Untermenüs, nur „Settings…“. „Select Coins…“ und „Refresh Now“ wurden auf Wunsch des Nutzers entfernt (Auswahl im Tab *Assets*).
   - `settingsDidChange(_:)` erledigt die Folgeschritte einer Einstellung (Timer neu, Kurse verwerfen, Refresh). `updateTitle()` aktualisiert auch die Vorschau.

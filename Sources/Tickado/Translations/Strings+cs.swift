@@ -100,16 +100,22 @@ extension L10n {
             "Znaky mincí místo zkratek (₿, Ξ, Au)",
         "Show currency sign":
             "Zobrazit symbol měny",
-        "Show 24h change":
-            "Zobrazit změnu za 24 h",
-        "Only 24h change, no price":
-            "Jen změna za 24 h, bez ceny",
+        "Show change":
+            "Zobrazit změnu",
+        "Only change, no price":
+            "Jen změna, bez ceny",
+        "Change:":
+            "Změna:",
+        "Last 24 hours":
+            "Posledních 24 hodin",
+        "Today (since midnight)":
+            "Dnes (od půlnoci)",
         "Abbreviate large prices (84.2K, 2.6K)":
             "Zkracovat velké ceny (84.2K, 2.6K)",
         "%d digits":
             "Číslice: %d",
-        "Show 24h price change":
-            "Zobrazit změnu ceny za 24 h",
+        "Show price change":
+            "Zobrazit změnu ceny",
         "Menu bar:":
             "Řádek nabídek:",
         "Colors:":

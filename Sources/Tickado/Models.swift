@@ -150,6 +150,7 @@ enum MetalUnit: String, CaseIterable {
 
 struct Quote {
     let price: Double
+    /// Prozent; bei Krypto 24 h oder seit Mitternacht (`Prefs.dailyChange`), sonst zum Vortagesschluss.
     let change24h: Double?
     /// Zeitpunkt der Abfrage; zu alte Kurse werden grau gezeichnet (`TickerRenderer.staleBefore`).
     var updated = Date()

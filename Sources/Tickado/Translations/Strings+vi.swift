@@ -100,16 +100,22 @@ extension L10n {
             "Ký hiệu coin thay cho mã (₿, Ξ, Au)",
         "Show currency sign":
             "Hiện ký hiệu tiền tệ",
-        "Show 24h change":
-            "Hiện thay đổi 24 giờ",
-        "Only 24h change, no price":
-            "Chỉ thay đổi 24 giờ, không có giá",
+        "Show change":
+            "Hiện thay đổi",
+        "Only change, no price":
+            "Chỉ thay đổi, không có giá",
+        "Change:":
+            "Thay đổi:",
+        "Last 24 hours":
+            "24 giờ qua",
+        "Today (since midnight)":
+            "Hôm nay (từ nửa đêm)",
         "Abbreviate large prices (84.2K, 2.6K)":
             "Rút gọn giá lớn (84.2K, 2.6K)",
         "%d digits":
             "%d chữ số",
-        "Show 24h price change":
-            "Hiện thay đổi giá 24 giờ",
+        "Show price change":
+            "Hiện thay đổi giá",
         "Menu bar:":
             "Thanh menu:",
         "Colors:":

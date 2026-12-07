@@ -100,16 +100,22 @@ extension L10n {
             "Myntsymboler i stedet for forkortelser (₿, Ξ, Au)",
         "Show currency sign":
             "Vis valutategn",
-        "Show 24h change":
-            "Vis 24 t-endring",
-        "Only 24h change, no price":
-            "Bare 24 t-endring, uten pris",
+        "Show change":
+            "Vis endring",
+        "Only change, no price":
+            "Bare endring, uten pris",
+        "Change:":
+            "Endring:",
+        "Last 24 hours":
+            "Siste 24 timer",
+        "Today (since midnight)":
+            "I dag (siden midnatt)",
         "Abbreviate large prices (84.2K, 2.6K)":
             "Forkort høye priser (84.2K, 2.6K)",
         "%d digits":
             "%d sifre",
-        "Show 24h price change":
-            "Vis prisendring 24 t",
+        "Show price change":
+            "Vis prisendring",
         "Menu bar:":
             "Menylinje:",
         "Colors:":

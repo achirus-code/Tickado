@@ -100,16 +100,22 @@ extension L10n {
             "以幣種符號取代代號 (₿, Ξ, Au)",
         "Show currency sign":
             "顯示貨幣符號",
-        "Show 24h change":
-            "顯示 24 小時漲跌",
-        "Only 24h change, no price":
-            "僅顯示 24 小時漲跌，不顯示價格",
+        "Show change":
+            "顯示漲跌幅",
+        "Only change, no price":
+            "僅顯示漲跌幅，不顯示價格",
+        "Change:":
+            "漲跌幅：",
+        "Last 24 hours":
+            "過去 24 小時",
+        "Today (since midnight)":
+            "今天（自午夜起）",
         "Abbreviate large prices (84.2K, 2.6K)":
             "縮寫大額價格 (84.2K, 2.6K)",
         "%d digits":
             "%d 位",
-        "Show 24h price change":
-            "顯示 24 小時價格漲跌",
+        "Show price change":
+            "顯示價格漲跌幅",
         "Menu bar:":
             "選單列：",
         "Colors:":

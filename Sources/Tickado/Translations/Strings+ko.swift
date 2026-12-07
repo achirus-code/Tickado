@@ -100,16 +100,22 @@ extension L10n {
             "약어 대신 코인 기호 표시 (₿, Ξ, Au)",
         "Show currency sign":
             "통화 기호 표시",
-        "Show 24h change":
-            "24시간 변동 표시",
-        "Only 24h change, no price":
-            "24시간 변동만 (가격 없음)",
+        "Show change":
+            "변동 표시",
+        "Only change, no price":
+            "변동만 표시(가격 없음)",
+        "Change:":
+            "변동:",
+        "Last 24 hours":
+            "최근 24시간",
+        "Today (since midnight)":
+            "오늘(자정부터)",
         "Abbreviate large prices (84.2K, 2.6K)":
             "큰 가격 축약 (84.2K, 2.6K)",
         "%d digits":
             "%d자리",
-        "Show 24h price change":
-            "24시간 가격 변동 표시",
+        "Show price change":
+            "가격 변동 표시",
         "Menu bar:":
             "메뉴 막대:",
         "Colors:":

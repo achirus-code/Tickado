@@ -100,16 +100,22 @@ extension L10n {
             "Σύμβολα νομισμάτων αντί για συντμήσεις (₿, Ξ, Au)",
         "Show currency sign":
             "Εμφάνιση συμβόλου νομίσματος",
-        "Show 24h change":
-            "Εμφάνιση μεταβολής 24ώρου",
-        "Only 24h change, no price":
-            "Μόνο μεταβολή 24ώρου, χωρίς τιμή",
+        "Show change":
+            "Εμφάνιση μεταβολής",
+        "Only change, no price":
+            "Μόνο μεταβολή, χωρίς τιμή",
+        "Change:":
+            "Μεταβολή:",
+        "Last 24 hours":
+            "Τελευταίες 24 ώρες",
+        "Today (since midnight)":
+            "Σήμερα (από τα μεσάνυχτα)",
         "Abbreviate large prices (84.2K, 2.6K)":
             "Συντόμευση μεγάλων τιμών (84.2K, 2.6K)",
         "%d digits":
             "%d ψηφία",
-        "Show 24h price change":
-            "Εμφάνιση μεταβολής τιμής 24ώρου",
+        "Show price change":
+            "Εμφάνιση μεταβολής τιμής",
         "Menu bar:":
             "Γραμμή μενού:",
         "Colors:":

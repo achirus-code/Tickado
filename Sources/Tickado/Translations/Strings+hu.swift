@@ -100,16 +100,22 @@ extension L10n {
             "Érmejelek rövidítések helyett (₿, Ξ, Au)",
         "Show currency sign":
             "Pénznemjel megjelenítése",
-        "Show 24h change":
-            "24 órás változás megjelenítése",
-        "Only 24h change, no price":
-            "Csak 24 órás változás, ár nélkül",
+        "Show change":
+            "Változás mutatása",
+        "Only change, no price":
+            "Csak változás, ár nélkül",
+        "Change:":
+            "Változás:",
+        "Last 24 hours":
+            "Utolsó 24 óra",
+        "Today (since midnight)":
+            "Ma (éjfél óta)",
         "Abbreviate large prices (84.2K, 2.6K)":
             "Nagy árak rövidítése (84.2K, 2.6K)",
         "%d digits":
             "%d számjegy",
-        "Show 24h price change":
-            "24 órás árváltozás megjelenítése",
+        "Show price change":
+            "Árváltozás mutatása",
         "Menu bar:":
             "Menüsor:",
         "Colors:":

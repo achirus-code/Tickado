@@ -72,6 +72,19 @@ struct CoinGecko {
         return try await get("/coins/markets", query)
     }
 
+    /// Kurs zum Zeitpunkt `date` (nächster 5-Minuten-Wert), z. B. die Tageseröffnung um Mitternacht.
+    func price(id: String, currency: String, at date: Date) async throws -> Double? {
+        struct Chart: Decodable { let prices: [[Double]] }
+        let t = date.timeIntervalSince1970
+        let chart: Chart = try await get("/coins/\(id)/market_chart/range", [
+            URLQueryItem(name: "vs_currency", value: currency),
+            URLQueryItem(name: "from", value: String(Int(t) - 1800)),
+            URLQueryItem(name: "to", value: String(Int(t) + 1800)),
+            URLQueryItem(name: "precision", value: "full"),
+        ])
+        return chart.prices.filter { $0.count == 2 }.min { abs($0[0] / 1000 - t) < abs($1[0] / 1000 - t) }?[1]
+    }
+
     func search(_ text: String) async throws -> [Coin] {
         let response: SearchResponse = try await get("/search", [URLQueryItem(name: "query", value: text)])
         return response.coins.map { Coin(id: $0.id, symbol: $0.symbol, name: $0.name, rank: $0.marketCapRank) }

@@ -100,16 +100,22 @@ extension L10n {
             "略号の代わりに通貨記号を表示 (₿, Ξ, Au)",
         "Show currency sign":
             "通貨記号を表示",
-        "Show 24h change":
-            "24時間の変動を表示",
-        "Only 24h change, no price":
-            "24時間の変動のみ（価格なし）",
+        "Show change":
+            "変動を表示",
+        "Only change, no price":
+            "変動のみ（価格なし）",
+        "Change:":
+            "変動:",
+        "Last 24 hours":
+            "過去24時間",
+        "Today (since midnight)":
+            "今日（午前0時から）",
         "Abbreviate large prices (84.2K, 2.6K)":
             "大きな価格を省略 (84.2K, 2.6K)",
         "%d digits":
             "%d桁",
-        "Show 24h price change":
-            "24時間の価格変動を表示",
+        "Show price change":
+            "価格変動を表示",
         "Menu bar:":
             "メニューバー:",
         "Colors:":

@@ -100,16 +100,22 @@ extension L10n {
             "Знаки монет вместо тикеров (₿, Ξ, Au)",
         "Show currency sign":
             "Показывать знак валюты",
-        "Show 24h change":
-            "Показывать изменение за 24 ч",
-        "Only 24h change, no price":
-            "Только изменение за 24 ч, без цены",
+        "Show change":
+            "Показывать изменение",
+        "Only change, no price":
+            "Только изменение, без цены",
+        "Change:":
+            "Изменение:",
+        "Last 24 hours":
+            "Последние 24 часа",
+        "Today (since midnight)":
+            "Сегодня (с полуночи)",
         "Abbreviate large prices (84.2K, 2.6K)":
             "Сокращать большие цены (84.2K, 2.6K)",
         "%d digits":
             "Знаков: %d",
-        "Show 24h price change":
-            "Показывать изменение цены за 24 ч",
+        "Show price change":
+            "Показывать изменение цены",
         "Menu bar:":
             "Строка меню:",
         "Colors:":

@@ -100,16 +100,22 @@ extension L10n {
             "Semne de monede în loc de simboluri (₿, Ξ, Au)",
         "Show currency sign":
             "Afișează simbolul monedei",
-        "Show 24h change":
-            "Afișează variația pe 24 h",
-        "Only 24h change, no price":
-            "Doar variația pe 24 h, fără preț",
+        "Show change":
+            "Afișează variația",
+        "Only change, no price":
+            "Doar variația, fără preț",
+        "Change:":
+            "Variație:",
+        "Last 24 hours":
+            "Ultimele 24 de ore",
+        "Today (since midnight)":
+            "Azi (de la miezul nopții)",
         "Abbreviate large prices (84.2K, 2.6K)":
             "Prescurtează prețurile mari (84.2K, 2.6K)",
         "%d digits":
             "%d cifre",
-        "Show 24h price change":
-            "Afișează variația prețului pe 24 h",
+        "Show price change":
+            "Afișează variația prețului",
         "Menu bar:":
             "Bara de meniu:",
         "Colors:":

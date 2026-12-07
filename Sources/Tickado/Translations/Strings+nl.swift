@@ -100,16 +100,22 @@ extension L10n {
             "Muntsymbolen in plaats van afkortingen (₿, Ξ, Au)",
         "Show currency sign":
             "Toon valutateken",
-        "Show 24h change":
-            "Toon 24-uurswijziging",
-        "Only 24h change, no price":
-            "Alleen 24-uurswijziging, geen prijs",
+        "Show change":
+            "Wijziging tonen",
+        "Only change, no price":
+            "Alleen wijziging, geen prijs",
+        "Change:":
+            "Wijziging:",
+        "Last 24 hours":
+            "Laatste 24 uur",
+        "Today (since midnight)":
+            "Vandaag (sinds middernacht)",
         "Abbreviate large prices (84.2K, 2.6K)":
             "Kort grote prijzen af (84.2K, 2.6K)",
         "%d digits":
             "%d cijfers",
-        "Show 24h price change":
-            "Toon 24-uurs prijswijziging",
+        "Show price change":
+            "Prijswijziging tonen",
         "Menu bar:":
             "Menubalk:",
         "Colors:":

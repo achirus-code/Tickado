@@ -100,16 +100,22 @@ extension L10n {
             "Tanda koin sebagai ganti simbol (₿, Ξ, Au)",
         "Show currency sign":
             "Tampilkan tanda mata uang",
-        "Show 24h change":
-            "Tampilkan perubahan 24 jam",
-        "Only 24h change, no price":
-            "Hanya perubahan 24 jam, tanpa harga",
+        "Show change":
+            "Tampilkan perubahan",
+        "Only change, no price":
+            "Hanya perubahan, tanpa harga",
+        "Change:":
+            "Perubahan:",
+        "Last 24 hours":
+            "24 jam terakhir",
+        "Today (since midnight)":
+            "Hari ini (sejak tengah malam)",
         "Abbreviate large prices (84.2K, 2.6K)":
             "Singkatkan harga besar (84.2K, 2.6K)",
         "%d digits":
             "%d digit",
-        "Show 24h price change":
-            "Tampilkan perubahan harga 24 jam",
+        "Show price change":
+            "Tampilkan perubahan harga",
         "Menu bar:":
             "Bar menu:",
         "Colors:":

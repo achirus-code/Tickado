@@ -423,8 +423,8 @@ private final class DisplaySettingsViewController: SettingsPane {
     private let modes: [TickerMode] = [.all, .rotate, .stacked]
     private lazy var coinSigns = checkbox(L("Show coin signs instead of symbols (₿, Ξ, Au)"))
     private lazy var currencySign = checkbox(L("Show currency sign"))
-    private lazy var changeInBar = checkbox(L("Show 24h change"))
-    private lazy var changeOnly = checkbox(L("Only 24h change, no price"))
+    private lazy var changeInBar = checkbox(L("Show change"))
+    private lazy var changeOnly = checkbox(L("Only change, no price"))
     private lazy var abbreviate = checkbox(L("Abbreviate large prices (84.2K, 2.6K)"))
     private lazy var themePopUp = popUp(ColorTheme.allCases.enumerated().map { item -> PopUpItem in
         // ▲ ▼ in den Farben des Themes
@@ -450,7 +450,8 @@ private final class DisplaySettingsViewController: SettingsPane {
         ]))
         return PopUpItem(title, digits)
     })
-    private lazy var showChange = checkbox(L("Show 24h price change"))
+    private lazy var showChange = checkbox(L("Show price change"))
+    private lazy var periodPopUp = popUp([PopUpItem(L("Last 24 hours"), 0), PopUpItem(L("Today (since midnight)"), 1)])
     private lazy var tickerList = TickerChoiceList { [weak self] id, on in self?.setTicker(id, on) }
 
     private var toggles: [(NSButton, ReferenceWritableKeyPath<Prefs, Bool>)] {
@@ -467,10 +468,11 @@ private final class DisplaySettingsViewController: SettingsPane {
             (nil, changeInBar),
             (nil, changeOnly),
             (nil, abbreviate),
+            (L("Change:"), periodPopUp),
             (L("Colors:"), themePopUp),
             (L("Precision:"), precisionPopUp),
             (L("Menu:"), showChange),
-        ], groups: [7, 9], tall: [0])
+        ], groups: [7, 10], tall: [0])
         reload()
     }
 
@@ -493,11 +495,12 @@ private final class DisplaySettingsViewController: SettingsPane {
         modePopUp.selectItem(withTag: modes.firstIndex(of: prefs.tickerMode) ?? 0)
         themePopUp.selectItem(withTag: ColorTheme.allCases.firstIndex(of: prefs.colorTheme) ?? 0)
         precisionPopUp.selectItem(withTag: prefs.precisionDigits)
+        periodPopUp.selectItem(withTag: prefs.dailyChange ? 1 : 0)
         for (button, keyPath) in toggles { button.state = prefs[keyPath: keyPath] ? .on : .off }
         updateEnabled()
     }
 
-    /// Ohne Kurs sind Währungszeichen, Kürzen und "24h-Änderung zeigen" ohne Wirkung.
+    /// Ohne Kurs sind Währungszeichen, Kürzen und "Änderung zeigen" ohne Wirkung.
     private func updateEnabled() {
         for button in [currencySign, changeInBar, abbreviate] { button.isEnabled = !prefs.changeOnly }
     }
@@ -520,6 +523,9 @@ private final class DisplaySettingsViewController: SettingsPane {
         } else if sender === precisionPopUp {
             prefs.precisionDigits = tag
             onChange(.display)
+        } else if sender === periodPopUp {
+            prefs.dailyChange = tag == 1
+            onChange(.changePeriod)
         }
     }
 }

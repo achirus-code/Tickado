@@ -97,7 +97,13 @@ final class Prefs {
         set { d.set(newValue, forKey: "changeInBar") }
     }
 
-    /// Menüleiste zeigt nur die 24h-Änderung, keinen Kurs.
+    /// Krypto-Änderung seit 00:00 Ortszeit statt der letzten 24 h (Yahoo-Werte rechnen immer zum Vortagesschluss).
+    var dailyChange: Bool {
+        get { d.bool(forKey: "dailyChange") }
+        set { d.set(newValue, forKey: "dailyChange") }
+    }
+
+    /// Menüleiste zeigt nur die Änderung, keinen Kurs.
     var changeOnly: Bool {
         get { d.bool(forKey: "changeOnly") }
         set { d.set(newValue, forKey: "changeOnly") }

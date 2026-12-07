@@ -30,13 +30,14 @@ price and change at a glance.
 
 ### Menu bar
 - **Three ticker modes:** all checked values side by side, one value rotating every 5 seconds, or compact with two rows and ▲▼ arrows.
-- **Display options:** coin signs instead of symbols (₿, Ξ, Au), currency sign, 24h change, only the 24h change without the price, abbreviated large prices (84.2K).
+- **Display options:** coin signs instead of symbols (₿, Ξ, Au), currency sign, change, only the change without the price, abbreviated large prices (84.2K).
+- **Change period:** crypto over the last 24 hours or today since midnight (local time). Stocks, ETFs and metals always compare to the previous close.
 - **Smart number format:** significant digits instead of fixed decimals (84,150 · 1.53 · 0.0398), adjustable from 2 to 6.
 - **Color themes:** green/red, red/green, blue/orange for color blindness, or monochrome.
 - **Offline aware:** stale prices turn gray, and prices reload after the Mac wakes up.
 
 ### Menu
-- A price list with symbol, name, price and 24h change, grouped by crypto, metals, stocks and ETFs.
+- A price list with symbol, name, price and change, grouped by crypto, metals, stocks and ETFs.
 - Click a value to show or hide it in the menu bar. ⌥-click opens it on CoinGecko or Yahoo Finance.
 
 ### Trade Republic portfolio (optional)
@@ -120,7 +121,7 @@ Tickado is open source under the [MIT License](LICENSE).
 
 Tickado zeigt Kurse von **Kryptowährungen, Aktien, ETFs und Edelmetallen** direkt in der Menüleiste deines Macs,
 grün bei steigenden und rot bei fallenden Kursen. Ein Klick auf den Ticker öffnet die Kursliste mit Preis und
-24h-Änderung. Ein Konto brauchst du nicht.
+Änderung (Krypto wahlweise 24 Stunden oder seit Mitternacht). Ein Konto brauchst du nicht.
 
 **Trade-Republic-Depot (optional):** Wer will, holt sein Depot unter Settings → Trade Republic → **Synchronisieren …**
 einmalig in Tickado – nur auf eigenen Klick, ohne dauerhafte Verbindung und ohne Abruf im Hintergrund. Die Anmeldung

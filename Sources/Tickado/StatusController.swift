@@ -9,6 +9,9 @@ final class StatusController: NSObject, NSMenuDelegate {
 
     private var quotes: [String: Quote] = [:]
     private var lastUpdate: Date?
+    // Krypto-Kurse um 00:00 Ortszeit ("id|währung"), für die Tagesänderung; gelten bis Mitternacht.
+    private var dayOpens: [String: Double] = [:]
+    private var dayOpensDay = Date.distantPast
     // Fehler je Quelle: CoinGecko steht im Menü unter den Coins, Yahoo unter den übrigen Werten.
     private var cryptoError: String?
     private var yahooError: String?
@@ -103,14 +106,38 @@ final class StatusController: NSObject, NSMenuDelegate {
         let client = CoinGecko.current
         let currency = prefs.baseCurrency
         let metalUnit = prefs.metalUnit
+        let today = Calendar.current.startOfDay(for: Date())
+        if today != dayOpensDay {
+            dayOpens = [:]
+            dayOpensDay = today
+        }
+        // Werte aus der Menüleiste zuerst, die sieht man sofort.
+        let inBar = Set(prefs.tickerIDs)
+        let missingOpens = prefs.dailyChange
+            ? cryptoIDs.filter { dayOpens["\($0)|\(currency)"] == nil }.sorted { inBar.contains($0) && !inBar.contains($1) }
+            : []
         refreshTask = Task { [weak self] in
             // async let statt eigenem Task: wird mit refreshTask abgebrochen und verbraucht dann kein Rate-Limit.
             async let crypto = StatusController.fetchMarkets(client, ids: cryptoIDs, currency: currency)
             let yahoo = await YahooFinance.quotes(for: others, currency: currency, metalUnit: metalUnit)
             let markets = await crypto
+            let opens = await StatusController.fetchDayOpens(client, ids: missingOpens, currency: currency, at: today)
             guard !Task.isCancelled, let self else { return }
-            self.apply(markets, yahoo: yahoo.quotes, yahooError: yahoo.error)
+            for (id, open) in opens { self.dayOpens["\(id)|\(currency)"] = open }
+            self.apply(markets, currency: currency, yahoo: yahoo.quotes, yahooError: yahoo.error)
         }
+    }
+
+    /// Mitternachtskurse nacheinander holen; beim ersten Fehler (z. B. 429) aufhören, der Rest folgt beim nächsten Refresh.
+    /// Höchstens 4 pro Refresh ohne Key (öffentliche API: 5–15 Anfragen/min), mit Key 20 (Demo: 30/min).
+    private nonisolated static func fetchDayOpens(_ client: CoinGecko, ids: [String], currency: String, at date: Date) async
+        -> [String: Double] {
+        var opens: [String: Double] = [:]
+        for id in ids.prefix(client.apiKey == nil ? 4 : 20) {
+            guard !Task.isCancelled, let open = try? await client.price(id: id, currency: currency, at: date) else { break }
+            opens[id] = open
+        }
+        return opens
     }
 
     /// Krypto-Kurse von CoinGecko; ohne ids keine Anfrage.
@@ -165,7 +192,7 @@ final class StatusController: NSObject, NSMenuDelegate {
         }
     }
 
-    private func apply(_ result: Result<[CoinGecko.Market], Error>, yahoo: [String: Quote], yahooError: String?) {
+    private func apply(_ result: Result<[CoinGecko.Market], Error>, currency: String, yahoo: [String: Quote], yahooError: String?) {
         // Bei Fehlern die alten Kurse behalten und nur Erfolgreiches überschreiben.
         var newQuotes = quotes
         var coins = prefs.selectedCoins
@@ -183,7 +210,11 @@ final class StatusController: NSObject, NSMenuDelegate {
 
         for market in markets {
             if let price = market.currentPrice {
-                newQuotes[market.id] = Quote(price: price, change24h: market.priceChangePercentage24h)
+                // Ohne Mitternachtskurs keine Änderung statt stillschweigend der 24-h-Wert.
+                let change = prefs.dailyChange
+                    ? dayOpens["\(market.id)|\(currency)"].flatMap { $0 > 0 ? (price / $0 - 1) * 100 : nil }
+                    : market.priceChangePercentage24h
+                newQuotes[market.id] = Quote(price: price, change24h: change)
             }
             // Name, Symbol und Rang aktuell halten (Sortierung im Menü).
             if let i = coins.firstIndex(where: { $0.id == market.id }) {
@@ -463,7 +494,7 @@ final class StatusController: NSObject, NSMenuDelegate {
 
     /// Was im Settings-Fenster geändert wurde; bestimmt die nötigen Folgeschritte.
     enum SettingsChange {
-        case display, tickerMode, ticker, interval, currency, metalUnit, apiKey, selection, language, broker
+        case display, tickerMode, ticker, interval, currency, metalUnit, apiKey, changePeriod, selection, language, broker
     }
 
     /// Daten für die Vorschau im Settings-Fenster.
@@ -491,7 +522,7 @@ final class StatusController: NSObject, NSMenuDelegate {
         case .metalUnit:
             quotes = quotes.filter { id, _ in !id.hasPrefix("metal:") }
             refresh()
-        case .apiKey:
+        case .apiKey, .changePeriod:
             refresh()
         case .language:
             // Fehlermeldungen stammen noch aus der alten Sprache.
