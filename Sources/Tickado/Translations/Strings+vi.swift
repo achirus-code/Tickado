@@ -136,6 +136,10 @@ extension L10n {
             "Ngôn ngữ:",
         "Base currency:":
             "Tiền tệ cơ sở:",
+        "Also in menu:":
+            "Thêm trong menu:",
+        "None":
+            "Không",
         "Metal unit:":
             "Đơn vị kim loại:",
         "Update every:":

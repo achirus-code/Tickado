@@ -8,8 +8,19 @@ struct TickerRenderer {
     let staleBefore: Date
     /// Trade-Republic-Depot für die Kennzahlen `DepotTicker` in der Menüleiste.
     var depot: TRPortfolio? = nil
+    /// Kurs Basis- → zweite Währung (`Prefs.secondCurrency`) für die Zusatzspalte im Menü.
+    var secondRate: Double? = nil
 
     private var prefs: Prefs { .shared }
+
+    /// Zweite Währung, wenn gewählt, verschieden von der Basis und ihr Kurs bekannt.
+    private var second: (code: String, rate: Double)? {
+        guard let code = prefs.secondCurrency, code != prefs.baseCurrency, let secondRate else { return nil }
+        return (code, secondRate)
+    }
+
+    /// Breite der Zusatzspalte in Zeichen; die Änderung rückt um so viel nach rechts.
+    private var secondWidth: Int { second == nil ? 0 : 11 }
 
     /// Menüleistenwert einer Depotkennzahl: Betrag in ganzen Euro, bei "nur Änderung" die Prozentzahl.
     private func depotLine(_ item: DepotTicker) -> (value: String, change: Double?, stale: Bool) {
@@ -195,12 +206,14 @@ struct TickerRenderer {
         let w = ("0" as NSString).size(withAttributes: [.font: font]).width
         let nameX = 7 * w
         let priceRight = 28 * w
-        let changeRight = 36 * w
+        let secondRight = CGFloat(28 + secondWidth) * w
+        let changeRight = CGFloat(36 + secondWidth) * w
 
         let paragraph = NSMutableParagraphStyle()
         paragraph.tabStops = [
             NSTextTab(textAlignment: .left, location: nameX),
             NSTextTab(textAlignment: .right, location: priceRight),
+        ] + (second == nil ? [] : [NSTextTab(textAlignment: .right, location: secondRight)]) + [
             NSTextTab(textAlignment: .right, location: changeRight),
         ]
         let base: [NSAttributedString.Key: Any] = [.font: font, .paragraphStyle: paragraph, .foregroundColor: NSColor.labelColor]
@@ -226,6 +239,12 @@ struct TickerRenderer {
             colored[.font] = NSFont(name: "Menlo-Regular", size: 11.5) ?? font
         }
         title.append(NSAttributedString(string: price, attributes: colored))
+        if let second {
+            let fixed = coin.kind.isListed && abs(quote.price) >= 1 ? 2 : nil
+            let converted = PriceFormat.price(quote.price * second.rate, currency: second.code, digits: prefs.precisionDigits,
+                                              fixedDecimals: fixed)
+            title.append(NSAttributedString(string: "\t" + converted, attributes: colored))
+        }
         if prefs.showChange, let change = quote.change24h {
             title.append(NSAttributedString(string: "\t" + PriceFormat.change(change), attributes: colored))
         }
@@ -241,7 +260,7 @@ struct TickerRenderer {
         let paragraph = NSMutableParagraphStyle()
         paragraph.tabStops = [
             NSTextTab(textAlignment: .right, location: CGFloat(28 + extraWidth) * w),
-            NSTextTab(textAlignment: .right, location: CGFloat(36 + extraWidth) * w),
+            NSTextTab(textAlignment: .right, location: CGFloat(36 + secondWidth + extraWidth) * w),
         ]
         let base: [NSAttributedString.Key: Any] = [.font: font, .paragraphStyle: paragraph, .foregroundColor: NSColor.labelColor]
 

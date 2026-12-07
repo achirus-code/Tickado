@@ -136,6 +136,10 @@ extension L10n {
             "语言：",
         "Base currency:":
             "基础货币：",
+        "Also in menu:":
+            "菜单中另显示：",
+        "None":
+            "无",
         "Metal unit:":
             "贵金属单位：",
         "Update every:":

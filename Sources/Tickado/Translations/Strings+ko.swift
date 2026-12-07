@@ -136,6 +136,10 @@ extension L10n {
             "언어:",
         "Base currency:":
             "기준 통화:",
+        "Also in menu:":
+            "메뉴에도 표시:",
+        "None":
+            "없음",
         "Metal unit:":
             "귀금속 단위:",
         "Update every:":

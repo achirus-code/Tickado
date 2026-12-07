@@ -661,6 +661,10 @@ private final class GeneralSettingsViewController: SettingsPane {
     private lazy var currencyPopUp = popUp(BaseCurrency.all.enumerated().map { item -> PopUpItem in
         PopUpItem("\(item.element.code.uppercased()) – \(item.element.displayName)", item.offset)
     })
+    // Tag 0 = keine, sonst Index in BaseCurrency.all + 1.
+    private lazy var secondCurrencyPopUp = popUp([PopUpItem(L("None"), 0)] + BaseCurrency.all.enumerated().map { item in
+        PopUpItem("\(item.element.code.uppercased()) – \(item.element.displayName)", item.offset + 1)
+    })
     private lazy var metalUnitPopUp = popUp(MetalUnit.allCases.enumerated().map { item -> PopUpItem in
         PopUpItem(item.element.title, item.offset)
     })
@@ -689,13 +693,14 @@ private final class GeneralSettingsViewController: SettingsPane {
         let root = makeForm([
             (L("Language:"), languagePopUp),
             (L("Base currency:"), currencyPopUp),
+            (L("Also in menu:"), secondCurrencyPopUp),
             (L("Metal unit:"), metalUnitPopUp),
             (L("Update every:"), intervalPopUp),
             (nil, intervalHintSpacer),
             (L("Startup:"), launchAtLogin),
             (L("CoinGecko API key:"), apiKeyStatus),
             (nil, configure),
-        ], groups: [1, 5, 6], tall: [4])
+        ], groups: [1, 6, 7], tall: [5])
         intervalHint.translatesAutoresizingMaskIntoConstraints = false
         root.addSubview(intervalHint)
         NSLayoutConstraint.activate([
@@ -728,6 +733,7 @@ private final class GeneralSettingsViewController: SettingsPane {
         updateIntervalHint()
         languagePopUp.selectItem(withTag: prefs.language.flatMap { L10n.languages.firstIndex(of: $0) }.map { $0 + 1 } ?? 0)
         currencyPopUp.selectItem(withTag: BaseCurrency.all.firstIndex { $0.code == prefs.baseCurrency } ?? 0)
+        secondCurrencyPopUp.selectItem(withTag: BaseCurrency.all.firstIndex { $0.code == prefs.secondCurrency }.map { $0 + 1 } ?? 0)
         metalUnitPopUp.selectItem(withTag: MetalUnit.allCases.firstIndex(of: prefs.metalUnit) ?? 0)
         // Eigene Intervalle (z. B. per `defaults write`) sind nicht in der Liste; dann nichts auswählen.
         if !intervalPopUp.selectItem(withTag: prefs.refreshInterval) { intervalPopUp.select(nil) }
@@ -766,6 +772,9 @@ private final class GeneralSettingsViewController: SettingsPane {
             guard prefs.baseCurrency != code else { return }
             prefs.baseCurrency = code
             onChange(.currency)
+        } else if sender === secondCurrencyPopUp {
+            prefs.secondCurrency = tag == 0 ? nil : BaseCurrency.all[tag - 1].code
+            onChange(.secondCurrency)
         } else if sender === metalUnitPopUp {
             let unit = MetalUnit.allCases[tag]
             guard prefs.metalUnit != unit else { return }

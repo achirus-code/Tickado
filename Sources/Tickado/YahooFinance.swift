@@ -100,6 +100,11 @@ enum YahooFinance {
         return (result, failed > 0 ? L("Yahoo Finance: prices unavailable: %d", failed) : nil)
     }
 
+    /// Wechselkurs 1 `from` → `to` (Codes wie `BaseCurrency`). Krypto nur als Ziel, sonst nil.
+    static func rate(from: String, to: String) async -> Double? {
+        await exchangeRates(from: [from.uppercased()], to: to)[from.uppercased()]
+    }
+
     /// Pence-Kurse (London "GBp", Tel Aviv "ILA", Johannesburg "ZAc") in die Hauptwährung umrechnen.
     private static func normalized(_ currency: String) -> (code: String, divisor: Double) {
         switch currency {

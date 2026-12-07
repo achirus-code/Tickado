@@ -136,6 +136,10 @@ extension L10n {
             "Nyelv:",
         "Base currency:":
             "Alap pénznem:",
+        "Also in menu:":
+            "A menüben is:",
+        "None":
+            "Nincs",
         "Metal unit:":
             "Fémek mértékegysége:",
         "Update every:":

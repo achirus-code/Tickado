@@ -34,6 +34,7 @@ Tickado ist eine macOS-Menüleisten-App (ab macOS 14), die Kurse von Kryptowähr
 - **General**
   - Language: 25 Sprachen. Standard ist „System“: Tickado nimmt die erste bevorzugte Sprache aus den macOS-Einstellungen, die es kann, sonst Englisch. Ein Wechsel wirkt sofort.
   - Base currency (USD, EUR, CHF, GBP, … sowie BTC, ETH, sats)
+  - Also in menu: zweite Währung (z. B. EUR) als eigene Spalte hinter dem Preis im aufgeklappten Menü, umgerechnet mit dem Wechselkurs von Yahoo. Standard: keine.
   - Metal unit (Feinunze, Gramm, Kilogramm)
   - Update every (30 s – 30 min)
   - Launch at login

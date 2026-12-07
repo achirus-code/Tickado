@@ -136,6 +136,10 @@ extension L10n {
             "語言：",
         "Base currency:":
             "基準貨幣：",
+        "Also in menu:":
+            "選單中另顯示：",
+        "None":
+            "無",
         "Metal unit:":
             "貴金屬單位：",
         "Update every:":

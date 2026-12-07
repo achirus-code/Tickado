@@ -136,6 +136,10 @@ extension L10n {
             "Språk:",
         "Base currency:":
             "Basisvaluta:",
+        "Also in menu:":
+            "Også i menyen:",
+        "None":
+            "Ingen",
         "Metal unit:":
             "Metallenhet:",
         "Update every:":

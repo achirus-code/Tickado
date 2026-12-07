@@ -136,6 +136,10 @@ extension L10n {
             "Γλώσσα:",
         "Base currency:":
             "Βασικό νόμισμα:",
+        "Also in menu:":
+            "Επίσης στο μενού:",
+        "None":
+            "Καμία",
         "Metal unit:":
             "Μονάδα μετάλλων:",
         "Update every:":

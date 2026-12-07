@@ -136,6 +136,10 @@ extension L10n {
             "Langue :",
         "Base currency:":
             "Devise de base :",
+        "Also in menu:":
+            "Aussi dans le menu :",
+        "None":
+            "Aucune",
         "Metal unit:":
             "Unité des métaux :",
         "Update every:":

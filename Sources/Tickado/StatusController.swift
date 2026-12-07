@@ -12,6 +12,8 @@ final class StatusController: NSObject, NSMenuDelegate {
     // Krypto-Kurse um 00:00 Ortszeit ("id|währung"), für die Tagesänderung; gelten bis Mitternacht.
     private var dayOpens: [String: Double] = [:]
     private var dayOpensDay = Date.distantPast
+    /// Kurs Basis- → zweite Währung für die Zusatzspalte im Menü.
+    private var secondRate: Double?
     // Fehler je Quelle: CoinGecko steht im Menü unter den Coins, Yahoo unter den übrigen Werten.
     private var cryptoError: String?
     private var yahooError: String?
@@ -113,6 +115,7 @@ final class StatusController: NSObject, NSMenuDelegate {
         }
         // Werte aus der Menüleiste zuerst, die sieht man sofort.
         let inBar = Set(prefs.tickerIDs)
+        let second = prefs.secondCurrency.flatMap { $0 == currency ? nil : $0 }
         let missingOpens = prefs.dailyChange
             ? cryptoIDs.filter { dayOpens["\($0)|\(currency)"] == nil }.sorted { inBar.contains($0) && !inBar.contains($1) }
             : []
@@ -122,7 +125,10 @@ final class StatusController: NSObject, NSMenuDelegate {
             let yahoo = await YahooFinance.quotes(for: others, currency: currency, metalUnit: metalUnit)
             let markets = await crypto
             let opens = await StatusController.fetchDayOpens(client, ids: missingOpens, currency: currency, at: today)
+            let rate = if let second { await YahooFinance.rate(from: currency, to: second) } else { Double?.none }
             guard !Task.isCancelled, let self else { return }
+            // Bei Fehlern den alten Kurs behalten.
+            if let rate { self.secondRate = rate }
             for (id, open) in opens { self.dayOpens["\(id)|\(currency)"] = open }
             self.apply(markets, currency: currency, yahoo: yahoo.quotes, yahooError: yahoo.error)
         }
@@ -261,7 +267,7 @@ final class StatusController: NSObject, NSMenuDelegate {
     /// Kurse, deren letzte erfolgreiche Abfrage deutlich älter als das Intervall ist, werden grau.
     private var renderer: TickerRenderer {
         TickerRenderer(quotes: quotes, staleBefore: Date(timeIntervalSinceNow: -Double(prefs.refreshInterval * 3 + 60)),
-                       depot: depot)
+                       depot: depot, secondRate: secondRate)
     }
 
     private func updateUI() {
@@ -494,7 +500,7 @@ final class StatusController: NSObject, NSMenuDelegate {
 
     /// Was im Settings-Fenster geändert wurde; bestimmt die nötigen Folgeschritte.
     enum SettingsChange {
-        case display, tickerMode, ticker, interval, currency, metalUnit, apiKey, changePeriod, selection, language, broker
+        case display, tickerMode, ticker, interval, currency, metalUnit, apiKey, changePeriod, secondCurrency, selection, language, broker
     }
 
     /// Daten für die Vorschau im Settings-Fenster.
@@ -523,6 +529,9 @@ final class StatusController: NSObject, NSMenuDelegate {
             quotes = quotes.filter { id, _ in !id.hasPrefix("metal:") }
             refresh()
         case .apiKey, .changePeriod:
+            refresh()
+        case .secondCurrency:
+            secondRate = nil
             refresh()
         case .language:
             // Fehlermeldungen stammen noch aus der alten Sprache.

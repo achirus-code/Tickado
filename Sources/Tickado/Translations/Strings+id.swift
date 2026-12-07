@@ -136,6 +136,10 @@ extension L10n {
             "Bahasa:",
         "Base currency:":
             "Mata uang dasar:",
+        "Also in menu:":
+            "Juga di menu:",
+        "None":
+            "Tidak ada",
         "Metal unit:":
             "Satuan logam:",
         "Update every:":

@@ -136,6 +136,10 @@ extension L10n {
             "Jazyk:",
         "Base currency:":
             "Základní měna:",
+        "Also in menu:":
+            "Také v nabídce:",
+        "None":
+            "Žádná",
         "Metal unit:":
             "Jednotka kovů:",
         "Update every:":

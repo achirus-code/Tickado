@@ -136,6 +136,10 @@ extension L10n {
             "Kieli:",
         "Base currency:":
             "Perusvaluutta:",
+        "Also in menu:":
+            "Myös valikossa:",
+        "None":
+            "Ei mitään",
         "Metal unit:":
             "Metallien yksikkö:",
         "Update every:":

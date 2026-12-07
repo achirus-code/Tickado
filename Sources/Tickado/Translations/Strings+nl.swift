@@ -136,6 +136,10 @@ extension L10n {
             "Taal:",
         "Base currency:":
             "Basisvaluta:",
+        "Also in menu:":
+            "Ook in menu:",
+        "None":
+            "Geen",
         "Metal unit:":
             "Eenheid metalen:",
         "Update every:":

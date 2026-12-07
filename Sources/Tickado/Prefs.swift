@@ -97,6 +97,12 @@ final class Prefs {
         set { d.set(newValue, forKey: "changeInBar") }
     }
 
+    /// Zweite Währung als eigene Spalte im Menü (nil = keine).
+    var secondCurrency: String? {
+        get { d.string(forKey: "secondCurrency") }
+        set { d.set(newValue, forKey: "secondCurrency") }
+    }
+
     /// Krypto-Änderung seit 00:00 Ortszeit statt der letzten 24 h (Yahoo-Werte rechnen immer zum Vortagesschluss).
     var dailyChange: Bool {
         get { d.bool(forKey: "dailyChange") }

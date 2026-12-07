@@ -136,6 +136,10 @@ extension L10n {
             "Limbă:",
         "Base currency:":
             "Moneda de bază:",
+        "Also in menu:":
+            "Și în meniu:",
+        "None":
+            "Niciuna",
         "Metal unit:":
             "Unitate metale:",
         "Update every:":

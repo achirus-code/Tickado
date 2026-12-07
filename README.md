@@ -31,6 +31,7 @@ price and change at a glance.
 ### Menu bar
 - **Three ticker modes:** all checked values side by side, one value rotating every 5 seconds, or compact with two rows and ▲▼ arrows.
 - **Display options:** coin signs instead of symbols (₿, Ξ, Au), currency sign, change, only the change without the price, abbreviated large prices (84.2K).
+- **Second currency:** optionally show each price in a second currency (e.g. USD and EUR) in the menu.
 - **Change period:** crypto over the last 24 hours or today since midnight (local time). Stocks, ETFs and metals always compare to the previous close.
 - **Smart number format:** significant digits instead of fixed decimals (84,150 · 1.53 · 0.0398), adjustable from 2 to 6.
 - **Color themes:** green/red, red/green, blue/orange for color blindness, or monochrome.

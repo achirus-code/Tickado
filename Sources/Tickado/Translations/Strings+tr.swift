@@ -136,6 +136,10 @@ extension L10n {
             "Dil:",
         "Base currency:":
             "Temel para birimi:",
+        "Also in menu:":
+            "Menüde ayrıca:",
+        "None":
+            "Yok",
         "Metal unit:":
             "Metal birimi:",
         "Update every:":
