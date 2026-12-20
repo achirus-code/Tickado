@@ -224,6 +224,8 @@ extension L10n {
             "Omistukset: %d",
         "Remove Data":
             "Poista tiedot",
+        "Show total gain in the menu (Σ)":
+            "Näytä voitto yhteensä valikossa (Σ)",
         "Synchronization failed: %@":
             "Synkronointi epäonnistui: %@",
         "Synchronize…":

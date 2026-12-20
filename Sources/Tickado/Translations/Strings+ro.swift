@@ -224,6 +224,8 @@ extension L10n {
             "Poziții: %d",
         "Remove Data":
             "Șterge datele",
+        "Show total gain in the menu (Σ)":
+            "Afișează câștigul total în meniu (Σ)",
         "Synchronization failed: %@":
             "Sincronizare eșuată: %@",
         "Synchronize…":

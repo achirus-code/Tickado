@@ -1,10 +1,11 @@
 import AppKit
 
 /// Tab "Trade Republic": "Synchronisieren" (Anmeldung auf der TR-Website, Positionen werden gespeichert) und
-/// "Daten löschen", darunter der Stand der letzten Synchronisierung.
+/// "Daten löschen", darunter der Stand der letzten Synchronisierung und die Option für das Gesamtergebnis.
 final class TradeRepublicSettingsViewController: SettingsPane {
     private lazy var syncButton = NSButton(title: L("Synchronize…"), target: self, action: #selector(synchronize))
     private lazy var removeButton = NSButton(title: L("Remove Data"), target: self, action: #selector(removeData))
+    private lazy var showTotal = checkbox(L("Show total gain in the menu (Σ)"))
     private let lastSyncLabel = NSTextField(labelWithString: "")
     private let message = NSTextField(wrappingLabelWithString: "")
 
@@ -20,6 +21,7 @@ final class TradeRepublicSettingsViewController: SettingsPane {
             (nil, buttons),
             (nil, lastSyncLabel),
             (nil, message),
+            (nil, showTotal),
         ])
 
         let disclaimer = NSTextField(wrappingLabelWithString: L(
@@ -39,6 +41,7 @@ final class TradeRepublicSettingsViewController: SettingsPane {
 
     override func reload() {
         let tr = TradeRepublic.shared
+        showTotal.state = prefs.trShowTotal ? .on : .off
         if let lastSync = tr.lastSync {
             lastSyncLabel.stringValue = StatusController.lastSyncText(lastSync) + " · " + L("Positions: %d", tr.holdings.count)
         } else {
@@ -47,6 +50,11 @@ final class TradeRepublicSettingsViewController: SettingsPane {
         syncButton.isEnabled = !tr.isSyncing
         removeButton.isHidden = !tr.hasData
         if tr.isSyncing { message.stringValue = L("Log in in the Trade Republic window.") }
+    }
+
+    override func checkboxChanged(_ sender: NSButton) {
+        prefs.trShowTotal = sender.state == .on
+        onChange(.display)
     }
 
     @objc private func synchronize() {

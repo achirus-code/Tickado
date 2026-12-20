@@ -224,6 +224,8 @@ extension L10n {
             "持倉數：%d",
         "Remove Data":
             "刪除資料",
+        "Show total gain in the menu (Σ)":
+            "在選單中顯示總收益（Σ）",
         "Synchronization failed: %@":
             "同步失敗：%@",
         "Synchronize…":

@@ -147,6 +147,12 @@ final class Prefs {
         set { d.set(newValue, forKey: "trSyncDate") }
     }
 
+    /// Depot-Untermenü zeigt hinter der Tagesänderung auch das Gesamtergebnis seit Kauf.
+    var trShowTotal: Bool {
+        get { d.bool(forKey: "trShowTotal") }
+        set { d.set(newValue, forKey: "trShowTotal") }
+    }
+
     /// Depotkennzahlen mit Häkchen für die Menüleiste (`DepotTicker.rawValue`).
     var trTickerItems: [String] {
         get { d.stringArray(forKey: "trTickerItems") ?? [] }

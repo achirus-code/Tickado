@@ -224,6 +224,8 @@ extension L10n {
             "Posities: %d",
         "Remove Data":
             "Verwijder gegevens",
+        "Show total gain in the menu (Σ)":
+            "Totale winst in het menu tonen (Σ)",
         "Synchronization failed: %@":
             "Synchronisatie mislukt: %@",
         "Synchronize…":

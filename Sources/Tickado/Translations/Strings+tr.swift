@@ -224,6 +224,8 @@ extension L10n {
             "Pozisyonlar: %d",
         "Remove Data":
             "Verileri Sil",
+        "Show total gain in the menu (Σ)":
+            "Menüde toplam kazancı göster (Σ)",
         "Synchronization failed: %@":
             "Eşitleme başarısız: %@",
         "Synchronize…":

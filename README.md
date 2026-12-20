@@ -60,7 +60,7 @@ change applies instantly – there is no Save button.
 |---|---|
 | **Display** | Values in the menu bar, ticker mode, display options, colors, precision |
 | **Assets** | Pick values: top 500 coins plus search, popular US and DAX stocks, ETFs by name, ticker or ISIN, precious metals |
-| **Trade Republic** | Optional: synchronize your portfolio once, remove the stored data |
+| **Trade Republic** | Optional: synchronize your portfolio once, remove the stored data, show the total gain (Σ) next to today's change |
 | **General** | Language (25 languages, follows the system by default), base currency (USD, EUR, CHF, GBP, … even BTC, ETH, sats), metal unit (troy ounce, gram, kilogram), update interval (30 s – 30 min), launch at login, optional CoinGecko API key |
 
 ## Installation

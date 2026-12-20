@@ -396,6 +396,7 @@ final class StatusController: NSObject, NSMenuDelegate {
     private func depotMenu(_ renderer: TickerRenderer) -> NSMenu {
         let submenu = NSMenu()
         let stale = isDepotStale(renderer)
+        let showTotal = prefs.trShowTotal
         if let depot {
             // Kennzahlen oben, mit Häkchen für die Menüleiste
             let checked = Set(prefs.trTickerItems)
@@ -404,8 +405,11 @@ final class StatusController: NSObject, NSMenuDelegate {
                 let row = ClosureMenuItem("", state: checked.contains(item.rawValue)) { [weak self] in
                     self?.toggleDepotTicker(item)
                 }
-                row.attributedTitle = renderer.depotRowTitle(item.title, value: figures.amount, change: figures.percent,
-                                                             stale: stale, extraWidth: 12, signed: figures.signed)
+                row.attributedTitle = renderer.depotRowTitle(item.title, value: figures.amount,
+                                                             change: showTotal && item == .total ? nil : figures.percent,
+                                                             stale: stale, extraWidth: 12, signed: figures.signed,
+                                                             totalColumn: showTotal,
+                                                             total: item == .today ? nil : depot.totalGain?.percent)
                 row.toolTip = L("Click to show it in the menu bar.")
                 submenu.addItem(row)
             }
@@ -424,7 +428,8 @@ final class StatusController: NSObject, NSMenuDelegate {
                     }
                 }
                 item.attributedTitle = renderer.depotRowTitle(position.name, value: position.value,
-                                                              change: position.change, stale: stale, extraWidth: 12)
+                                                              change: position.change, stale: stale, extraWidth: 12,
+                                                              totalColumn: showTotal, total: position.totalGain?.percent)
                 let quantity = position.quantity.formatted(.number.precision(.fractionLength(0...6)))
                 var tip = [position.name, position.isin, L("Quantity: %@", quantity)]
                 if let buyIn = position.averageBuyIn {

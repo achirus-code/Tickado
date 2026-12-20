@@ -224,6 +224,8 @@ extension L10n {
             "Pozice: %d",
         "Remove Data":
             "Smazat data",
+        "Show total gain in the menu (Σ)":
+            "Zobrazit celkový zisk v nabídce (Σ)",
         "Synchronization failed: %@":
             "Synchronizace se nezdařila: %@",
         "Synchronize…":

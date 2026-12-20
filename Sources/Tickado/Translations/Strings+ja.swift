@@ -224,6 +224,8 @@ extension L10n {
             "銘柄数: %d",
         "Remove Data":
             "データを削除",
+        "Show total gain in the menu (Σ)":
+            "メニューに累計損益を表示（Σ）",
         "Synchronization failed: %@":
             "同期に失敗しました: %@",
         "Synchronize…":

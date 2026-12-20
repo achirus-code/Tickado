@@ -224,6 +224,8 @@ extension L10n {
             "Innehav: %d",
         "Remove Data":
             "Radera data",
+        "Show total gain in the menu (Σ)":
+            "Visa total vinst i menyn (Σ)",
         "Synchronization failed: %@":
             "Synkroniseringen misslyckades: %@",
         "Synchronize…":

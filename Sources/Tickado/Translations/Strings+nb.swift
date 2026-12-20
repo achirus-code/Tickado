@@ -224,6 +224,8 @@ extension L10n {
             "Beholdninger: %d",
         "Remove Data":
             "Slett data",
+        "Show total gain in the menu (Σ)":
+            "Vis samlet gevinst i menyen (Σ)",
         "Synchronization failed: %@":
             "Synkronisering mislyktes: %@",
         "Synchronize…":

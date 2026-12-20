@@ -224,6 +224,8 @@ extension L10n {
             "보유 종목: %d",
         "Remove Data":
             "데이터 삭제",
+        "Show total gain in the menu (Σ)":
+            "메뉴에 총 수익 표시 (Σ)",
         "Synchronization failed: %@":
             "동기화 실패: %@",
         "Synchronize…":

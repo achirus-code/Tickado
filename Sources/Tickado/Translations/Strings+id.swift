@@ -224,6 +224,8 @@ extension L10n {
             "Posisi: %d",
         "Remove Data":
             "Hapus Data",
+        "Show total gain in the menu (Σ)":
+            "Tampilkan total keuntungan di menu (Σ)",
         "Synchronization failed: %@":
             "Sinkronisasi gagal: %@",
         "Synchronize…":

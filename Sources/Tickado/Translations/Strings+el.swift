@@ -224,6 +224,8 @@ extension L10n {
             "Θέσεις: %d",
         "Remove Data":
             "Διαγραφή δεδομένων",
+        "Show total gain in the menu (Σ)":
+            "Εμφάνιση συνολικού κέρδους στο μενού (Σ)",
         "Synchronization failed: %@":
             "Ο συγχρονισμός απέτυχε: %@",
         "Synchronize…":

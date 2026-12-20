@@ -224,6 +224,8 @@ extension L10n {
             "Vị thế: %d",
         "Remove Data":
             "Xóa dữ liệu",
+        "Show total gain in the menu (Σ)":
+            "Hiện tổng lãi trong menu (Σ)",
         "Synchronization failed: %@":
             "Đồng bộ thất bại: %@",
         "Synchronize…":

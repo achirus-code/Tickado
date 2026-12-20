@@ -58,6 +58,7 @@ Trade Republic hat keine offizielle API. Tickado nutzt zum Abholen der Positione
 - **Synchronisieren:** Settings → Trade Republic → „Synchronisieren …“ (oder im Untermenü). Es öffnet sich ein Fenster mit der echten Website app.traderepublic.com. Dort mit Handynummer und PIN anmelden und in der Trade-Republic-App bestätigen. Tickado holt dann einmal alle Positionen (ISIN, Name, Stückzahl, Ø-Kaufkurs) und das Guthaben, speichert sie und schließt das Fenster. Die Sitzung wird danach verworfen.
 - **Kurse:** kommen laufend von Yahoo Finance über die ISIN (bevorzugt Euro-Börsen, sonst Heimatbörse in Euro umgerechnet). Kleine Abweichungen zu Trade Republic (anderer Börsenplatz, Verzögerung) sind möglich. Papiere ohne Yahoo-Treffer zeigen „—“.
 - **Aktualisieren:** Käufe/Verkäufe erscheinen erst nach erneutem „Synchronisieren“; dafür ist jedes Mal eine neue Anmeldung nötig. Unter dem Button steht das Datum der letzten Synchronisierung.
+- **Gesamtergebnis im Menü zeigen (Σ):** Das Untermenü zeigt dann pro Position und für den Depotwert ganz rechts mit „Σ“ das Ergebnis seit Kauf in Prozent, davor die Tagesänderung. Standard: aus.
 - „Daten löschen“ entfernt die gespeicherten Positionen. Diagnose (ohne Cookies, PIN oder Beträge): `~/Library/Logs/Tickado/TradeRepublic.log`
 
 ### Datenquellen
@@ -141,7 +142,7 @@ Damit Fehler in Cloud-Änderungen sofort auffallen, kann ein GitHub-Actions-Work
 | `Sources/Tickado/Keychain.swift` | API-Key im Schlüsselbund |
 | `Sources/Tickado/LaunchAtLogin.swift` | Autostart (SMAppService) |
 | `Sources/Tickado/TradeRepublic.swift` | Trade Republic: Synchronisieren, gespeicherte Positionen, Depot aus Yahoo-Kursen, Protokoll |
-| `Sources/Tickado/TradeRepublicSettingsViewController.swift` | Settings-Tab *Trade Republic* (Synchronisieren, letzte Synchronisierung, Daten löschen) |
+| `Sources/Tickado/TradeRepublicSettingsViewController.swift` | Settings-Tab *Trade Republic* (Synchronisieren, letzte Synchronisierung, Daten löschen, Option Gesamtergebnis) |
 | `Sources/Tickado/TRWebSession.swift` | TR-Website im eigenen Fenster (WKWebView) für eine Synchronisierung; Abfragen per JavaScript aus der Seite |
 | `Scripts/make-icon.swift` | Zeichnet das App-Icon → `Resources/AppIcon.icns` |
 | `build.sh` | Build, App-Bundle, Signatur, Installation |

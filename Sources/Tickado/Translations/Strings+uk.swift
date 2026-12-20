@@ -224,6 +224,8 @@ extension L10n {
             "Позицій: %d",
         "Remove Data":
             "Видалити дані",
+        "Show total gain in the menu (Σ)":
+            "Показувати загальний прибуток у меню (Σ)",
         "Synchronization failed: %@":
             "Помилка синхронізації: %@",
         "Synchronize…":

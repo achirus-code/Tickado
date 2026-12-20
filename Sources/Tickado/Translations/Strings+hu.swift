@@ -224,6 +224,8 @@ extension L10n {
             "Pozíciók: %d",
         "Remove Data":
             "Adatok törlése",
+        "Show total gain in the menu (Σ)":
+            "Teljes nyereség mutatása a menüben (Σ)",
         "Synchronization failed: %@":
             "Sikertelen szinkronizálás: %@",
         "Synchronize…":

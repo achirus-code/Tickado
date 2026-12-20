@@ -253,15 +253,16 @@ struct TickerRenderer {
 
     /// Depotzeile im selben Raster wie `rowTitle`: Name ab Spalte 0, Wert in Euro rechtsbündig bis 28, Änderung bis 36.
     /// `extraWidth` verbreitert die Namensspalte (im Untermenü, das nicht an die Kurszeilen gebunden ist).
+    /// `totalColumn`: ganz rechts (bis 47) das Gesamtergebnis `total` mit "Σ", die Tagesänderung bleibt davor bei 36.
     func depotRowTitle(_ name: String, value: Double?, change: Double?, stale: Bool, extraWidth: Int = 0,
-                       signed: Bool = false) -> NSAttributedString {
+                       signed: Bool = false, totalColumn: Bool = false, total: Double? = nil) -> NSAttributedString {
         let font = NSFont(name: "Menlo-Regular", size: 12) ?? .monospacedSystemFont(ofSize: 12, weight: .regular)
         let w = ("0" as NSString).size(withAttributes: [.font: font]).width
         let paragraph = NSMutableParagraphStyle()
         paragraph.tabStops = [
             NSTextTab(textAlignment: .right, location: CGFloat(28 + extraWidth) * w),
-            NSTextTab(textAlignment: .right, location: CGFloat(36 + secondWidth + extraWidth) * w),
-        ]
+            NSTextTab(textAlignment: .right, location: CGFloat(36 + (totalColumn ? 0 : secondWidth) + extraWidth) * w),
+        ] + (totalColumn ? [NSTextTab(textAlignment: .right, location: CGFloat(47 + extraWidth) * w)] : [])
         let base: [NSAttributedString.Key: Any] = [.font: font, .paragraphStyle: paragraph, .foregroundColor: NSColor.labelColor]
 
         let amount = value.map {
@@ -275,14 +276,24 @@ struct TickerRenderer {
             title.append(NSAttributedString(string: "—", attributes: dim))
             return title
         }
-        var colored = base
-        colored[.foregroundColor] = stale ? NSColor.secondaryLabelColor : prefs.colorTheme.color(for: change)
-        if !stale, prefs.colorTheme.isGreen(for: change) {
-            colored[.font] = NSFont(name: "Menlo-Regular", size: 11.5) ?? font
+        func colored(_ change: Double?) -> [NSAttributedString.Key: Any] {
+            var attributes = base
+            attributes[.foregroundColor] = stale ? NSColor.secondaryLabelColor : prefs.colorTheme.color(for: change)
+            if !stale, prefs.colorTheme.isGreen(for: change) {
+                attributes[.font] = NSFont(name: "Menlo-Regular", size: 11.5) ?? font
+            }
+            return attributes
         }
-        title.append(NSAttributedString(string: amount, attributes: colored))
-        if prefs.showChange, let change {
-            title.append(NSAttributedString(string: "\t" + PriceFormat.change(change), attributes: colored))
+        // "Gewinn gesamt" hat keine Tagesänderung, sein Betrag folgt der Farbe des Gesamtergebnisses.
+        title.append(NSAttributedString(string: amount, attributes: colored(signed ? change ?? total : change)))
+        let shownChange = prefs.showChange ? change : nil
+        if let shownChange {
+            title.append(NSAttributedString(string: "\t" + PriceFormat.change(shownChange), attributes: colored(shownChange)))
+        }
+        if totalColumn, let total {
+            // Ohne Tagesänderung deren Spalte überspringen
+            title.append(NSAttributedString(string: (shownChange == nil ? "\t\t" : "\t") + "Σ " + PriceFormat.change(total),
+                                            attributes: colored(total)))
         }
         return title
     }

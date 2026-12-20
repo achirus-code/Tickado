@@ -224,6 +224,8 @@ extension L10n {
             "Positionen: %d",
         "Remove Data":
             "Daten löschen",
+        "Show total gain in the menu (Σ)":
+            "Gesamtergebnis im Menü zeigen (Σ)",
         "Synchronization failed: %@":
             "Synchronisierung fehlgeschlagen: %@",
         "Synchronize…":
